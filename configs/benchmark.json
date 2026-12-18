@@ -1,0 +1,295 @@
+{
+  "Pbc3": {
+    "input": "data/Pbc3.csv",
+    "feature_cols": [
+      "num_age",
+      "num_crea",
+      "num_alb",
+      "num_bili",
+      "num_alkph",
+      "num_asptr",
+      "num_weight",
+      "fac_unit",
+      "fac_tment",
+      "fac_sex",
+      "fac_gibleed"
+    ],
+    "missing_policy": "median",
+    "min_samples_leaf": 10,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      10,
+      20
+    ],
+    "sha256": "1b4f6182820c1d45a707ac4d1b53b90d8c5fba1431d4555f6bd6732d2a84e895"
+  },
+  "GBSG2": {
+    "input": "data/GBSG2.csv",
+    "feature_cols": [
+      "num_age",
+      "num_tsize",
+      "num_pnodes",
+      "num_progrec",
+      "num_estrec",
+      "bin_horTh",
+      "bin_menostat",
+      "ord_tgrade"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 15,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "94a62933691c45c25378ceca948298050a0112c29a79647adbcad36b5db164aa"
+  },
+  "colon": {
+    "input": "data/colon.csv",
+    "feature_cols": [
+      "num_age",
+      "num_nodes",
+      "rx_obs",
+      "rx_lev",
+      "rx_lev5fu",
+      "fac_sex",
+      "ord_differ",
+      "miss_differ",
+      "fac_obstruct",
+      "fac_perfor",
+      "fac_adhere",
+      "fac_node4"
+    ],
+    "missing_policy": "median",
+    "min_samples_leaf": 20,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "421a509932a80570007646d71f72d5a1152bed9288335c7619e2a608c3d5ef3c"
+  },
+  "TRACE": {
+    "input": "data/TRACE.csv",
+    "feature_cols": [
+      "num_wmi",
+      "num_age",
+      "fac_sex",
+      "fac_chf",
+      "fac_diabetes",
+      "fac_vf"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 40,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "ad2943309f190b2a58f2575b528d8fe3344257dd3be2aa53adfcb89506a567e3"
+  },
+  "veteran": {
+    "input": "data/veteran.csv",
+    "feature_cols": [
+      "num_karno",
+      "num_diagtime",
+      "num_age",
+      "fac_trt_2",
+      "fac_celltype_large",
+      "fac_celltype_smallcell",
+      "fac_celltype_squamous",
+      "fac_prior_10"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 10,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "2730f7a020f367d82d182d3073eda1d1a9efaa8b4ef948b33020afb55d7bab65"
+  },
+  "Aids2": {
+    "input": "data/Aids2.csv",
+    "feature_cols": [
+      "num_age",
+      "fac_state_Other",
+      "fac_state_QLD",
+      "fac_state_VIC",
+      "fac_sex_M",
+      "fac_T_categ_haem",
+      "fac_T_categ_het",
+      "fac_T_categ_hs",
+      "fac_T_categ_hsid",
+      "fac_T_categ_id",
+      "fac_T_categ_mother",
+      "fac_T_categ_other"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 57,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "8e477cd4d667fa8f3a3b2e442783ac79e89d62de21184c6f46abba9424ff4f84"
+  },
+  "whas500": {
+    "input": "data/whas500.csv",
+    "feature_cols": [
+      "num_age",
+      "num_hr",
+      "num_sysbp",
+      "num_diasbp",
+      "num_bmi",
+      "fac_gender_1",
+      "fac_cvd_1",
+      "fac_afb_1",
+      "fac_sho_1",
+      "fac_chf_1",
+      "fac_av3_1",
+      "fac_miord_1",
+      "fac_mitype_1",
+      "fac_year_2",
+      "fac_year_3"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 10,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "d6b5139adf14e5ecd9b6eb715d27d875b20bb6d62eb52b86b2d9381a18d0c62e"
+  },
+  "flchain": {
+    "input": "data/flchain.csv",
+    "feature_cols": [
+      "num_age",
+      "num_kappa",
+      "num_lambda",
+      "num_flc_grp",
+      "num_creatinine",
+      "num_sample_yr",
+      "fac_sex_M",
+      "fac_mgus_1"
+    ],
+    "missing_policy": "median",
+    "min_samples_leaf": 158,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "059739a263f93de5775349b21d5016e03f13a770547637556cc41ef1850cd786"
+  },
+  "Framingham": {
+    "input": "data/Framingham.csv",
+    "feature_cols": [
+      "num_sbp",
+      "num_dbp",
+      "num_scl",
+      "num_age",
+      "num_bmi",
+      "fac_sex__2",
+      "fac_month__10",
+      "fac_month__11",
+      "fac_month__12",
+      "fac_month__2",
+      "fac_month__3",
+      "fac_month__4",
+      "fac_month__5",
+      "fac_month__6",
+      "fac_month__7",
+      "fac_month__8",
+      "fac_month__9"
+    ],
+    "missing_policy": "median",
+    "min_samples_leaf": 94,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "77c08d472ac7efb6b4e6e7f1dcc2d3ea7b323980ca7ad9b02fe49a381252d513"
+  },
+  "Rossi": {
+    "input": "data/Rossi.csv",
+    "feature_cols": [
+      "num_age",
+      "fac_fin__yes",
+      "fac_race__other",
+      "fac_wexp__yes",
+      "fac_mar__not married",
+      "fac_paro__yes",
+      "fac_prio__1",
+      "fac_prio__10",
+      "fac_prio__11",
+      "fac_prio__12",
+      "fac_prio__13",
+      "fac_prio__14",
+      "fac_prio__15",
+      "fac_prio__18",
+      "fac_prio__2",
+      "fac_prio__3",
+      "fac_prio__4",
+      "fac_prio__5",
+      "fac_prio__6",
+      "fac_prio__7",
+      "fac_prio__8",
+      "fac_prio__9",
+      "fac_educ__3",
+      "fac_educ__4",
+      "fac_educ__5",
+      "fac_educ__6"
+    ],
+    "missing_policy": "error",
+    "min_samples_leaf": 10,
+    "lambda_values": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "sha256": "4d14f0fb55d1eeb89e32037d7838805c549c81b59b083a1f6b9efe025bf192b0"
+  }
+}
