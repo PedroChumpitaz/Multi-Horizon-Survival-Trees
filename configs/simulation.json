@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "status": "prespecified",
+  "benchmark_name": "survival_simulation",
+  "solver": "build/survtree",
+  "output_root": "results/simulation",
+  "design": {
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "sample_sizes": [
+      500,
+      1000
+    ],
+    "censoring_targets": [
+      0.2,
+      0.5
+    ],
+    "signal_levels": [
+      "moderate",
+      "strong"
+    ],
+    "cell_order": [
+      "scenario",
+      "sample_size",
+      "censoring_target",
+      "signal_level"
+    ],
+    "num_cells": 24,
+    "repetitions": {
+      "confirmatory": 100
+    },
+    "seed_namespaces": {
+      "confirmatory": 4300000
+    },
+    "seed_formula": "namespace + cell_index * 1000 + replicate_index; cell_index is zero-based and replicate_index starts at one",
+    "planned_confirmatory_datasets": 2400
+  },
+  "features": {
+    "names": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ],
+    "distribution": "independent_uniform_0_1",
+    "split_threshold": 0.5,
+    "id_column": "pid",
+    "time_column": "time",
+    "event_column": "event"
+  },
+  "time": {
+    "horizons": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "baseline_hazard_rates": [
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.18,
+      0.16,
+      0.14
+    ],
+    "tail_hazard_rate": 0.14,
+    "event_time_distribution": "piecewise_exponential_with_constant_tail",
+    "time_weighting": "trapezoid"
+  },
+  "signal": {
+    "parameterization": "hazard_rate = baseline_rate * exp(log_hazard_scale * leaf_score)",
+    "log_hazard_scales": {
+      "moderate": 0.45,
+      "strong": 0.9
+    }
+  },
+  "trees": {
+    "shared_tree": {
+      "root_feature": "x0",
+      "root_threshold": 0.5,
+      "left_child_feature": "x1",
+      "left_child_threshold": 0.5,
+      "right_child_feature": "x2",
+      "right_child_threshold": 0.5,
+      "leaf_order": [
+        "x0<=0.5,x1<=0.5",
+        "x0<=0.5,x1>0.5",
+        "x0>0.5,x2<=0.5",
+        "x0>0.5,x2>0.5"
+      ]
+    },
+    "late_tree": {
+      "root_feature": "x3",
+      "root_threshold": 0.5,
+      "left_child_feature": "x4",
+      "left_child_threshold": 0.5,
+      "right_child_feature": "x5",
+      "right_child_threshold": 0.5,
+      "leaf_order": [
+        "x3<=0.5,x4<=0.5",
+        "x3<=0.5,x4>0.5",
+        "x3>0.5,x5<=0.5",
+        "x3>0.5,x5>0.5"
+      ]
+    }
+  },
+  "scenario_definitions": {
+    "S1": {
+      "name": "shared_stable_partition",
+      "description": "One depth-2 partition governs every interval; leaf hazard contrasts are constant over time.",
+      "tree": "shared_tree",
+      "leaf_scores": [
+        -1.0,
+        -0.3333333333333333,
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    "S2": {
+      "name": "shared_time_varying_partition",
+      "description": "The same depth-2 partition governs every interval, but contrasts weaken, become flat, and reverse.",
+      "tree": "shared_tree",
+      "interval_leaf_scores": [
+        [
+          -1.0,
+          -0.3333333333333333,
+          0.3333333333333333,
+          1.0
+        ],
+        [
+          -0.8,
+          -0.25,
+          0.25,
+          0.8
+        ],
+        [
+          -0.5,
+          -0.15,
+          0.15,
+          0.5
+        ],
+        [
+          -0.2,
+          -0.05,
+          0.05,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.05,
+          -0.05,
+          -0.2
+        ],
+        [
+          0.5,
+          0.15,
+          -0.15,
+          -0.5
+        ],
+        [
+          0.8,
+          0.25,
+          -0.25,
+          -0.8
+        ]
+      ]
+    },
+    "S3": {
+      "name": "early_late_partition_mismatch",
+      "description": "Intervals 1-4 use the shared tree and intervals 5-8 use a disjoint late tree.",
+      "early_tree": "shared_tree",
+      "late_tree": "late_tree",
+      "early_interval_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "late_interval_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "early_leaf_scores": [
+        -1.0,
+        -0.3333333333333333,
+        0.3333333333333333,
+        1.0
+      ],
+      "late_leaf_scores": [
+        -1.0,
+        -0.3333333333333333,
+        0.3333333333333333,
+        1.0
+      ]
+    }
+  },
+  "censoring": {
+    "distribution": "independent_exponential",
+    "calibration": "analytic_equal_weight_hazard_path_mixture_laplace_bisection",
+    "targets": [
+      0.2,
+      0.5
+    ],
+    "event_wins_ties": true,
+    "record_realized_censoring_rate": true,
+    "rate_bisection_tolerance": 1e-12,
+    "target_probability_tolerance": 5e-12
+  },
+  "pipeline": {
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "depth": 2,
+    "backend": "cuda",
+    "methods": [
+      "independent",
+      "shared-unconstrained",
+      "shared-monotone"
+    ],
+    "selection_tolerance": 1e-12,
+    "final_lambda_scaling": "ipcw-mass",
+    "min_samples_leaf_by_sample_size": {
+      "500": 10,
+      "1000": 20
+    },
+    "min_weight_leaf": 0.0,
+    "small_g_policy": "error",
+    "minimum_censor_survival": 1e-06,
+    "max_ipcw_weight": 0.0,
+    "timeout_seconds": 3600.0,
+    "lambda_values": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ]
+  },
+  "analysis": {
+    "primary_metric": "oracle_ise",
+    "oracle_ise_definition": "mean over test subjects of the time-weighted sum of squared differences between estimated and true survival probabilities at the eight fixed horizons",
+    "primary_comparison": "shared-monotone versus shared-unconstrained",
+    "noninferiority": {
+      "paired_difference": "oracle_ise_M3 - oracle_ise_M2",
+      "confidence_bound": "one-sided 95 percent paired t upper bound",
+      "relative_margin": 0.02,
+      "absolute_margin_floor": 1e-05,
+      "margin_definition": "max(0.02 * mean_oracle_ise_M2, 1e-5)",
+      "primary_scenarios": [
+        "S1",
+        "S2"
+      ]
+    },
+    "secondary_metrics": [
+      "oracle_integrated_absolute_error",
+      "test_ibs",
+      "test_integrated_calibration_abs",
+      "test_monotonic_violation_rate",
+      "test_max_monotonic_violation",
+      "num_splits",
+      "runtime_ms",
+      "gpu_memory_bytes",
+      "realized_censoring_rate"
+    ],
+    "structural_metrics": [
+      "shared_partition_pairwise_agreement",
+      "root_feature_recovery",
+      "early_partition_agreement",
+      "late_partition_agreement"
+    ],
+    "gpu_memory_semantics": "approximate peak bytes allocated simultaneously by the solver path; excludes CUDA context, driver, and other-process memory"
+  }
+}

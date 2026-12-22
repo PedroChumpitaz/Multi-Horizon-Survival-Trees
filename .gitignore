@@ -1,0 +1,9 @@
+/data/*
+/sample_2012/
+/results/
+/build/
+__pycache__/
+.venv/
+.DS_Store
+*.log
+/configs/freddie*.json

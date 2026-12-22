@@ -1,0 +1,286 @@
+{
+  "application_name": "Multi-horizon mortgage termination prediction",
+  "baselines": [
+    "Cox proportional hazards",
+    "Random Survival Forest",
+    "SurTree",
+    "Optimal Sparse Survival Trees"
+  ],
+  "chronology_correction": {
+    "correction_record": "results/finance_application/freddie2012_cohort/chronology_correction.json",
+    "output_events": 17267,
+    "output_n": 49987,
+    "no_outcome_based_feature_change": true,
+    "no_time_clipping": true,
+    "input_events": 17280,
+    "input_n": 50000,
+    "removed_n": 13,
+    "rule": "exclude source zero-balance termination before first-payment date",
+    "status": "APPLIED_BEFORE_FINAL_ANALYSIS"
+  },
+  "dataset": {
+    "canonical_dataset": "results/finance_application/freddie2012_cohort/freddie2012_cohort.csv.gz",
+    "canonical_dataset_sha256": "243ff670a7baa01d10321b513ed4d5a53ef29074111a2ef576d9ece43c7c5e2b",
+    "n_loans": 49987,
+    "predictor_time": "origination",
+    "sample": "Standard Dataset sample, 2012 vintage",
+    "source": "Freddie Mac Single-Family Loan-Level Dataset",
+    "source_extracted_sha256": "dd96255cacca06e6495d2558900d7e7ff25082b43e4b0cec4f07823bcb44d5a7",
+    "unit": "mortgage"
+  },
+  "endpoint": {
+    "administrative_censoring_month": 60.5,
+    "definition": "first Freddie Mac zero-balance termination within 60 months after first payment",
+    "event": "any zero-balance code",
+    "important_interpretation": "The endpoint is mortgage termination, not default. In the audited 2012 sample, 98.0% of terminations within 60 months are code 01 voluntary payoff.",
+    "maximum_prediction_horizon_months": 60,
+    "name": "mortgage termination",
+    "unexpected_early_censoring": 0
+  },
+  "evaluation": {
+    "common_horizons": [
+      6,
+      12,
+      24,
+      36,
+      48,
+      60
+    ],
+    "common_test_metric_across_methods": true,
+    "primary_metric": "held-out integrated Brier score",
+    "reported_summary": "mean and standard error across five fixed splits"
+  },
+  "features": {
+    "categorical": [
+      "occupancy_status",
+      "channel",
+      "property_type",
+      "loan_purpose",
+      "harp_indicator"
+    ],
+    "excluded_before_fitting": {
+      "amortization_type": "Excluded because it is constant in the audited sample.",
+      "first_time_homebuyer": "Excluded before model fitting because only 4.83% of the sample is in the positive category.",
+      "num_units": "Excluded before model fitting because the audited sample is overwhelmingly one-unit mortgages.",
+      "original_dti": "Excluded before model fitting because 34.8% is structurally unavailable in the 2012 sample; Freddie Mac states that all HARP loans disclose DTI as Not Available. HARP status is retained explicitly.",
+      "original_ltv": "Excluded before model fitting because it is highly redundant with original CLTV in the audited sample (correlation 0.9605). CLTV is retained.",
+      "prepayment_penalty": "Excluded because it is constant in the audited sample.",
+      "property_state": "Excluded before model fitting to avoid a 53-level geographic segmentation in the primary interpretable application.",
+      "super_conforming_flag": "Excluded before model fitting because only 2.90% of the sample is in the positive category."
+    },
+    "frozen": [
+      "classic_fico",
+      "mi_percentage",
+      "original_cltv",
+      "original_upb",
+      "original_interest_rate",
+      "original_loan_term",
+      "num_borrowers",
+      "occupancy_status",
+      "channel",
+      "property_type",
+      "loan_purpose",
+      "harp_indicator"
+    ],
+    "numeric": [
+      "classic_fico",
+      "mi_percentage",
+      "original_cltv",
+      "original_upb",
+      "original_interest_rate",
+      "original_loan_term",
+      "num_borrowers"
+    ]
+  },
+  "protocol_status": "FROZEN_BEFORE_FINAL_MODEL_FITTING",
+  "schema_version": 2,
+  "notes": [
+    "No model result was inspected when defining the frozen feature set or endpoint.",
+    "DTI was excluded because its missingness is structural for HARP loans, not because of predictive performance.",
+    "Original LTV was excluded because original CLTV was retained as the prespecified leverage measure."
+  ],
+  "split_plan": {
+    "path": "configs/freddie2012_split_plan.json",
+    "sha256": "3160a4fa157675ff5610b2f06a3c58b881b5b35000cbd0398fb6fc9660e6e623"
+  },
+  "prediction_horizons_months": [
+    6,
+    12,
+    24,
+    36,
+    48,
+    60
+  ],
+  "preprocessing": {
+    "categorical": "one-hot encoding fit on the training sample within each split; unseen validation/test levels mapped to the reference/all-zero representation",
+    "numeric": "raw scale for tree models; any missing numeric values imputed using the training-sample median within each split",
+    "outcome_in_preprocessing": false,
+    "standardization": "none for tree models; method-specific scaling may be used by Cox using training data only",
+    "test_information_in_preprocessing": false
+  },
+  "proposed_method": {
+    "final_lambda_scaling": "ipcw-mass",
+    "lambda_grid": [
+      0.0,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ],
+    "lambda_selection": "validation IBS",
+    "maximum_depth": 2,
+    "minimum_leaf_size": 1000,
+    "monotonicity": "nonincreasing survival probabilities across horizons",
+    "selection_tolerance": 1e-12,
+    "time_weights": "trapezoid"
+  },
+  "split_manifests": {
+    "1": {
+      "dataset": "Freddie Mac SFLLD sample 2012 chronology-corrected",
+      "parts": {
+        "test": {
+          "event_rate": 0.34546909381876373,
+          "events": 3454,
+          "n": 9998,
+          "sha256": "8d105f2cab4233cda375ed34eda3aee6318c962643c2d718baa51287abba476c"
+        },
+        "train": {
+          "event_rate": 0.34542544678580955,
+          "events": 10360,
+          "n": 29992,
+          "sha256": "d1d80ae7ea56d93e264ebf7b6079e20243185ea06c034c3b16816a252061a5b2"
+        },
+        "validation": {
+          "event_rate": 0.3454036210863259,
+          "events": 3453,
+          "n": 9997,
+          "sha256": "f66626e3839058f7b57634914c0cca8dc5dd631fd628718ca09504a72d76af84"
+        }
+      },
+      "seed": 1,
+      "split_procedure": "60/40 stratified split followed by 50/50 stratified split of holdout",
+      "stratification": "60-month termination indicator"
+    },
+    "2": {
+      "dataset": "Freddie Mac SFLLD sample 2012 chronology-corrected",
+      "parts": {
+        "test": {
+          "event_rate": 0.34546909381876373,
+          "events": 3454,
+          "n": 9998,
+          "sha256": "687a5dd9037f1e4fefa36fd556485b6a282ec857c339ca2ec8047449cabb01af"
+        },
+        "train": {
+          "event_rate": 0.34542544678580955,
+          "events": 10360,
+          "n": 29992,
+          "sha256": "427bcd8774cb0ec03842573d396b4b814028beb6a9ec3284c50913a92d8275fe"
+        },
+        "validation": {
+          "event_rate": 0.3454036210863259,
+          "events": 3453,
+          "n": 9997,
+          "sha256": "8deb5b4d0da9b06471f41502fb8fdea99bdaba0a4a2e9b3e55c821fcee49b451"
+        }
+      },
+      "seed": 2,
+      "split_procedure": "60/40 stratified split followed by 50/50 stratified split of holdout",
+      "stratification": "60-month termination indicator"
+    },
+    "3": {
+      "dataset": "Freddie Mac SFLLD sample 2012 chronology-corrected",
+      "parts": {
+        "test": {
+          "event_rate": 0.34546909381876373,
+          "events": 3454,
+          "n": 9998,
+          "sha256": "10226651dc7b3ed18b56e730578894818614b33572bf9747c2c6d0ba0739d978"
+        },
+        "train": {
+          "event_rate": 0.34542544678580955,
+          "events": 10360,
+          "n": 29992,
+          "sha256": "e9e83c5541eaa55cf7e7d450c777400e739c35f3065ee3f87298e53e1d79dd06"
+        },
+        "validation": {
+          "event_rate": 0.3454036210863259,
+          "events": 3453,
+          "n": 9997,
+          "sha256": "d291ee78014f40e7782defc9317bf9022a430c16ddcb1f8659df7c0ce829e3b8"
+        }
+      },
+      "seed": 3,
+      "split_procedure": "60/40 stratified split followed by 50/50 stratified split of holdout",
+      "stratification": "60-month termination indicator"
+    },
+    "4": {
+      "dataset": "Freddie Mac SFLLD sample 2012 chronology-corrected",
+      "parts": {
+        "test": {
+          "event_rate": 0.34546909381876373,
+          "events": 3454,
+          "n": 9998,
+          "sha256": "3bae711e73210e920b3ef34fd9dbe53c7a2f437f98dd7072582840c08b40efea"
+        },
+        "train": {
+          "event_rate": 0.34542544678580955,
+          "events": 10360,
+          "n": 29992,
+          "sha256": "f146972ba621361df813d61ef218ca173674148d11a0b5aaeb4c667131eeb99e"
+        },
+        "validation": {
+          "event_rate": 0.3454036210863259,
+          "events": 3453,
+          "n": 9997,
+          "sha256": "80c812d76a6fdf97435d0a6de8eea59a5573bce64e96c9a5b6ddc432eb948cb6"
+        }
+      },
+      "seed": 4,
+      "split_procedure": "60/40 stratified split followed by 50/50 stratified split of holdout",
+      "stratification": "60-month termination indicator"
+    },
+    "5": {
+      "dataset": "Freddie Mac SFLLD sample 2012 chronology-corrected",
+      "parts": {
+        "test": {
+          "event_rate": 0.34546909381876373,
+          "events": 3454,
+          "n": 9998,
+          "sha256": "a9befcef4ef8b8be7b243c9f3ee31b5a00dbb79d0a04cefbb6952b238949a51c"
+        },
+        "train": {
+          "event_rate": 0.34542544678580955,
+          "events": 10360,
+          "n": 29992,
+          "sha256": "fa8f98fa674e2bdb67b3f35d019212b10a186c2540b4431ce412bcad4cdf3134"
+        },
+        "validation": {
+          "event_rate": 0.3454036210863259,
+          "events": 3453,
+          "n": 9997,
+          "sha256": "6bbb2d03c591bb6c47ab67bd17669277ba0a0c6ceb4ba7852f0b2424e9767cd6"
+        }
+      },
+      "seed": 5,
+      "split_procedure": "60/40 stratified split followed by 50/50 stratified split of holdout",
+      "stratification": "60-month termination indicator"
+    }
+  },
+  "splitting": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stratification": "60-month event indicator",
+    "test_fraction": 0.2,
+    "test_used_once_after_selection": true,
+    "train_fraction": 0.6,
+    "split_note": "Fractions remain 60/20/20; integer split sizes differ by at most one observation because N=49,987.",
+    "validation_fraction": 0.2
+  }
+}

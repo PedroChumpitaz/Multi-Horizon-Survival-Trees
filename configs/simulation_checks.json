@@ -1,0 +1,27 @@
+{
+  "status": "confirmatory_frozen",
+  "confirmatory_execution_authorized": true,
+  "source_protocol": {
+    "path": "configs/simulation.json",
+    "sha256": "7684ae4c3ffd422dbea6adc035f03788cb815b4f72e3c1530f63040b2fa115c2"
+  },
+  "frozen_decisions": {
+    "backend": "cuda",
+    "methods": [
+      "independent",
+      "shared-unconstrained",
+      "shared-monotone"
+    ],
+    "lambda_grid": [
+      0,
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "confirmatory_repetitions_per_cell": 100,
+    "confirmatory_seed_namespace": 4300000
+  }
+}
